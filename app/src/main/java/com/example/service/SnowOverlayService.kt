@@ -359,10 +359,10 @@ class SnowOverlayService : Service(), SensorEventListener {
         private const val CHANNEL_ID = "snow_overlay_channel"
         private const val NOTIFICATION_ID = 1042
 
-        const val ACTION_START = "com.example.action.START_SNOW_OVERLAY"
-        const val ACTION_STOP = "com.example.action.STOP_SNOW_OVERLAY"
-        const val ACTION_CLEAR_SNOW = "com.example.action.CLEAR_SNOW"
-        const val ACTION_GUST = "com.example.action.GUST_SNOW"
+        const val ACTION_START = "com.kagami.nieve.app.action.START_SNOW_OVERLAY"
+        const val ACTION_STOP = "com.kagami.nieve.app.action.STOP_SNOW_OVERLAY"
+        const val ACTION_CLEAR_SNOW = "com.kagami.nieve.app.action.CLEAR_SNOW"
+        const val ACTION_GUST = "com.kagami.nieve.app.action.GUST_SNOW"
 
         fun start(context: Context) {
             val intent = Intent(context, SnowOverlayService::class.java).apply {
