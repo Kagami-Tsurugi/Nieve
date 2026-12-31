@@ -31,6 +31,7 @@ class SnowPreferencesRepository(private val context: Context) {
         val SHAKE_TO_CLEAR_ENABLED = booleanPreferencesKey("shake_to_clear_enabled")
         val SHOW_CRYSTAL_FLAKES = booleanPreferencesKey("show_crystal_flakes")
         val SNOW_TINT = stringPreferencesKey("snow_tint")
+        val ONBOARDING_COMPLETED = booleanPreferencesKey("onboarding_completed")
     }
 
     val configFlow: Flow<SnowConfig> = context.snowDataStore.data
@@ -62,6 +63,22 @@ class SnowPreferencesRepository(private val context: Context) {
                     ?: SnowTint.BLANCO_PURO
             )
         }
+
+    val onboardingCompletedFlow: Flow<Boolean> = context.snowDataStore.data
+        .catch { exception ->
+            if (exception is IOException) {
+                emit(androidx.datastore.preferences.core.emptyPreferences())
+            } else {
+                throw exception
+            }
+        }
+        .map { prefs -> prefs[Keys.ONBOARDING_COMPLETED] ?: false }
+
+    suspend fun setOnboardingCompleted(completed: Boolean) {
+        context.snowDataStore.edit { prefs ->
+            prefs[Keys.ONBOARDING_COMPLETED] = completed
+        }
+    }
 
     suspend fun saveConfig(config: SnowConfig) {
         context.snowDataStore.edit { prefs ->

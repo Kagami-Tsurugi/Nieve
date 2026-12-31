@@ -23,6 +23,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.rounded.AcUnit
 import androidx.compose.material.icons.rounded.Air
 import androidx.compose.material.icons.rounded.AutoAwesome
@@ -31,6 +32,7 @@ import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -64,6 +66,7 @@ fun SnowHomeScreen(
     runtimeState: RuntimeSnapshot,
     hasOverlayPermission: Boolean,
     onRequestPermission: () -> Unit,
+    onOpenWelcome: () -> Unit,
     onStartOverlay: () -> Unit,
     onStopOverlay: () -> Unit,
     onClearSnow: () -> Unit,
@@ -118,7 +121,8 @@ fun SnowHomeScreen(
                     ) {
                         AppHeader(
                             isRunning = runtimeState.isServiceRunning,
-                            hasPermission = hasOverlayPermission
+                            hasPermission = hasOverlayPermission,
+                            onOpenWelcome = onOpenWelcome
                         )
                         SnowPreviewCard(
                             config = config,
@@ -192,7 +196,8 @@ fun SnowHomeScreen(
                         item {
                             AppHeader(
                                 isRunning = runtimeState.isServiceRunning,
-                                hasPermission = hasOverlayPermission
+                                hasPermission = hasOverlayPermission,
+                                onOpenWelcome = onOpenWelcome
                             )
                         }
 
@@ -252,7 +257,8 @@ fun SnowHomeScreen(
 @Composable
 private fun AppHeader(
     isRunning: Boolean,
-    hasPermission: Boolean
+    hasPermission: Boolean,
+    onOpenWelcome: () -> Unit
 ) {
     Row(
         modifier = Modifier
@@ -311,26 +317,40 @@ private fun AppHeader(
             else -> stringResource(R.string.status_idle)
         }
 
-        Surface(
-            shape = CircleShape,
-            color = statusColor.copy(alpha = 0.14f),
-            border = BorderStroke(1.dp, statusColor.copy(alpha = 0.4f))
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(2.dp)
         ) {
-            Row(
-                modifier = Modifier.padding(horizontal = 11.dp, vertical = 6.dp),
-                verticalAlignment = Alignment.CenterVertically
+            Surface(
+                shape = CircleShape,
+                color = statusColor.copy(alpha = 0.14f),
+                border = BorderStroke(1.dp, statusColor.copy(alpha = 0.4f))
             ) {
-                Box(
-                    modifier = Modifier
-                        .size(7.dp)
-                        .clip(CircleShape)
-                        .background(statusColor)
-                )
-                Spacer(modifier = Modifier.width(6.dp))
-                Text(
-                    text = statusText,
-                    style = MaterialTheme.typography.labelMedium,
-                    color = statusColor
+                Row(
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(7.dp)
+                            .clip(CircleShape)
+                            .background(statusColor)
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(
+                        text = statusText,
+                        style = MaterialTheme.typography.labelMedium,
+                        color = statusColor
+                    )
+                }
+            }
+
+            IconButton(onClick = onOpenWelcome) {
+                Icon(
+                    imageVector = Icons.Outlined.Info,
+                    contentDescription = stringResource(R.string.action_help_cd),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.size(22.dp)
                 )
             }
         }
@@ -388,24 +408,21 @@ private fun ControlSectionsList(
                 valueText = stringResource(R.string.unit_percent, (config.intensity * 100).roundToInt()),
                 value = config.intensity,
                 valueRange = 0.15f..1.0f,
-                onValueChange = onIntensityChange,
-                testTag = "slider_intensity"
+                onValueChange = onIntensityChange
             )
             SnowSliderRow(
                 label = stringResource(R.string.label_speed),
                 valueText = stringResource(R.string.unit_multiplier, config.fallSpeed),
                 value = config.fallSpeed,
                 valueRange = 0.3f..1.6f,
-                onValueChange = onFallSpeedChange,
-                testTag = "slider_speed"
+                onValueChange = onFallSpeedChange
             )
             SnowSliderRow(
                 label = stringResource(R.string.label_size),
                 valueText = stringResource(R.string.unit_multiplier, config.flakeSize),
                 value = config.flakeSize,
                 valueRange = 0.6f..1.6f,
-                onValueChange = onFlakeSizeChange,
-                testTag = "slider_size"
+                onValueChange = onFlakeSizeChange
             )
             val windPct = (abs(config.windStrength) * 100).roundToInt()
             val windText = when {
@@ -418,8 +435,7 @@ private fun ControlSectionsList(
                 valueText = windText,
                 value = config.windStrength,
                 valueRange = -1.0f..1.0f,
-                onValueChange = onWindChange,
-                testTag = "slider_wind"
+                onValueChange = onWindChange
             )
         }
 
@@ -433,24 +449,21 @@ private fun ControlSectionsList(
                 valueText = stringResource(R.string.unit_dp, config.maxPileHeightDp.roundToInt()),
                 value = config.maxPileHeightDp,
                 valueRange = 24f..140f,
-                onValueChange = onMaxPileChange,
-                testTag = "slider_max_pile"
+                onValueChange = onMaxPileChange
             )
             SnowSliderRow(
                 label = stringResource(R.string.label_bottom_margin),
                 valueText = stringResource(R.string.unit_dp, config.bottomMarginDp.roundToInt()),
                 value = config.bottomMarginDp,
                 valueRange = 0f..64f,
-                onValueChange = onBottomMarginChange,
-                testTag = "slider_bottom_margin"
+                onValueChange = onBottomMarginChange
             )
             SnowSliderRow(
                 label = stringResource(R.string.label_opacity),
                 valueText = stringResource(R.string.unit_percent, (config.opacity * 100).roundToInt()),
                 value = config.opacity,
                 valueRange = 0.4f..1.0f,
-                onValueChange = onOpacityChange,
-                testTag = "slider_opacity"
+                onValueChange = onOpacityChange
             )
         }
 
@@ -463,32 +476,28 @@ private fun ControlSectionsList(
                 title = stringResource(R.string.toggle_crystals_title),
                 description = stringResource(R.string.toggle_crystals_desc),
                 checked = config.showCrystalFlakes,
-                onCheckedChange = onCrystalFlakesChange,
-                testTag = "switch_crystals"
+                onCheckedChange = onCrystalFlakesChange
             )
             HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))
             SnowToggleRow(
                 title = stringResource(R.string.toggle_auto_melt_title),
                 description = stringResource(R.string.toggle_auto_melt_desc),
                 checked = config.autoMelt,
-                onCheckedChange = onAutoMeltChange,
-                testTag = "switch_auto_melt"
+                onCheckedChange = onAutoMeltChange
             )
             HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))
             SnowToggleRow(
                 title = stringResource(R.string.toggle_tilt_title),
                 description = stringResource(R.string.toggle_tilt_desc),
                 checked = config.tiltWindEnabled,
-                onCheckedChange = onTiltWindChange,
-                testTag = "switch_tilt"
+                onCheckedChange = onTiltWindChange
             )
             HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))
             SnowToggleRow(
                 title = stringResource(R.string.toggle_shake_title),
                 description = stringResource(R.string.toggle_shake_desc),
                 checked = config.shakeToClearEnabled,
-                onCheckedChange = onShakeToClearChange,
-                testTag = "switch_shake"
+                onCheckedChange = onShakeToClearChange
             )
         }
 

@@ -51,7 +51,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -81,9 +80,7 @@ fun OverlayActionPanel(
                     1.dp,
                     MaterialTheme.colorScheme.secondary.copy(alpha = 0.45f)
                 ),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .testTag("permission_banner")
+                modifier = Modifier.fillMaxWidth()
             ) {
                 Column(
                     modifier = Modifier.padding(16.dp),
@@ -128,7 +125,6 @@ fun OverlayActionPanel(
                         modifier = Modifier
                             .fillMaxWidth()
                             .heightIn(min = 48.dp)
-                            .testTag("grant_permission_button")
                     ) {
                         Text(
                             text = stringResource(R.string.btn_grant_permission),
@@ -181,7 +177,6 @@ fun OverlayActionPanel(
                 modifier = Modifier
                     .weight(1f)
                     .heightIn(min = 56.dp)
-                    .testTag("toggle_overlay_button")
             ) {
                 Icon(
                     imageVector = if (isRunning) Icons.Rounded.Stop else Icons.Rounded.PlayArrow,
@@ -209,9 +204,7 @@ fun OverlayActionPanel(
                         containerColor = MaterialTheme.colorScheme.primaryContainer,
                         contentColor = MaterialTheme.colorScheme.onPrimaryContainer
                     ),
-                    modifier = Modifier
-                        .size(56.dp)
-                        .testTag("clear_overlay_button")
+                    modifier = Modifier.size(56.dp)
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.CleaningServices,
@@ -308,9 +301,7 @@ fun PresetChipRow(
                 shape = RoundedCornerShape(16.dp),
                 color = bg,
                 border = BorderStroke(if (selected) 1.5.dp else 1.dp, borderCol),
-                modifier = Modifier
-                    .heightIn(min = 48.dp)
-                    .testTag("preset_${preset.name.lowercase()}")
+                modifier = Modifier.heightIn(min = 48.dp)
             ) {
                 Row(
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
@@ -370,9 +361,7 @@ fun SnowTintRow(
                         MaterialTheme.colorScheme.outline.copy(alpha = 0.55f)
                     }
                 ),
-                modifier = Modifier
-                    .heightIn(min = 48.dp)
-                    .testTag("tint_${tint.name.lowercase()}")
+                modifier = Modifier.heightIn(min = 48.dp)
             ) {
                 Row(
                     modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
@@ -412,7 +401,6 @@ fun SnowSliderRow(
     value: Float,
     valueRange: ClosedFloatingPointRange<Float>,
     onValueChange: (Float) -> Unit,
-    testTag: String,
     modifier: Modifier = Modifier
 ) {
     Column(modifier = modifier.fillMaxWidth()) {
@@ -447,9 +435,7 @@ fun SnowSliderRow(
                 activeTrackColor = MaterialTheme.colorScheme.primary,
                 inactiveTrackColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.65f)
             ),
-            modifier = Modifier
-                .fillMaxWidth()
-                .testTag(testTag)
+            modifier = Modifier.fillMaxWidth()
         )
     }
 }
@@ -460,7 +446,6 @@ fun SnowToggleRow(
     description: String,
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
-    testTag: String,
     modifier: Modifier = Modifier
 ) {
     Row(
@@ -498,8 +483,7 @@ fun SnowToggleRow(
                 uncheckedThumbColor = MaterialTheme.colorScheme.onSurfaceVariant,
                 uncheckedTrackColor = MaterialTheme.colorScheme.surfaceContainerHigh,
                 uncheckedBorderColor = MaterialTheme.colorScheme.outline
-            ),
-            modifier = Modifier.testTag(testTag)
+            )
         )
     }
 }

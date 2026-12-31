@@ -45,7 +45,6 @@ import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalInspectionMode
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -152,8 +151,7 @@ fun SnowPreviewCard(
     Surface(
         modifier = modifier
             .fillMaxWidth()
-            .semantics { contentDescription = previewCd }
-            .testTag("snow_preview_card"),
+            .semantics { contentDescription = previewCd },
         shape = RoundedCornerShape(28.dp),
         border = BorderStroke(1.2.dp, borderColor),
         color = MaterialTheme.colorScheme.surfaceContainerLowest,
@@ -243,8 +241,7 @@ fun SnowPreviewCard(
                         border = BorderStroke(1.dp, pillBorder)
                     ) {
                         IconButton(
-                            onClick = onTriggerGust,
-                            modifier = Modifier.testTag("preview_gust_button")
+                            onClick = onTriggerGust
                         ) {
                             Icon(
                                 imageVector = Icons.Rounded.Air,
@@ -261,8 +258,7 @@ fun SnowPreviewCard(
                         border = BorderStroke(1.dp, pillBorder)
                     ) {
                         IconButton(
-                            onClick = onClearSnow,
-                            modifier = Modifier.testTag("preview_clear_button")
+                            onClick = onClearSnow
                         ) {
                             Icon(
                                 imageVector = Icons.Rounded.CleaningServices,

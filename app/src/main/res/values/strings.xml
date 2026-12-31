@@ -81,4 +81,52 @@
     <string name="notif_text">Copos cayendo y acumulándose en la parte inferior</string>
     <string name="notif_action_clear">Limpiar</string>
     <string name="notif_action_stop">Detener</string>
+
+    <!-- Welcome / Onboarding -->
+    <string name="action_help_cd">Abrir pantalla de bienvenida y permisos</string>
+    <string name="welcome_skip">Saltar</string>
+    <string name="welcome_back">Anterior</string>
+    <string name="welcome_next">Siguiente</string>
+    <string name="welcome_start">Empezar</string>
+    <string name="welcome_page_indicator_cd">Página %1$d de %2$d</string>
+
+    <string name="welcome_p1_badge">Bienvenido a Nieve</string>
+    <string name="welcome_p1_title">Tu pantalla, cubierta de nieve real</string>
+    <string name="welcome_p1_body">Disfruta de copos cayendo suavemente sobre cualquier aplicación y acumulándose en la parte inferior con físicas orgánicas y un diseño sereno.</string>
+    <string name="welcome_p1_feat1_title">Toques 100% libres</string>
+    <string name="welcome_p1_feat1_desc">Puedes escribir, deslizar y usar tus apps con total normalidad.</string>
+    <string name="welcome_p1_feat2_title">Personalización en vivo</string>
+    <string name="welcome_p1_feat2_desc">Ajusta estilos, viento, tamaño, colores y altura al instante.</string>
+    <string name="welcome_p1_feat3_title">Cuidado de batería</string>
+    <string name="welcome_p1_feat3_desc">La animación se pausa sola cuando apagas la pantalla.</string>
+
+    <string name="welcome_p2_badge">Transparencia total</string>
+    <string name="welcome_p2_title">¿Para qué se usa cada permiso?</string>
+    <string name="welcome_p2_body">Solo pedimos lo indispensable para dibujar la nieve y darte control en todo momento. No accedemos a tus fotos, cámara, micrófono, ubicación ni contactos.</string>
+    <string name="welcome_perm_overlay_title">Mostrar sobre otras apps</string>
+    <string name="welcome_perm_overlay_desc">Necesario para mostrar los copos y el banco de nieve encima de otras aplicaciones. La capa no intercepta ni lee tus toques.</string>
+    <string name="welcome_perm_notif_title">Notificaciones</string>
+    <string name="welcome_perm_notif_desc">Muestra un aviso discreto mientras nieva para que puedas limpiar o detener el efecto con un solo toque.</string>
+    <string name="welcome_perm_fgs_title">Servicio en segundo plano</string>
+    <string name="welcome_perm_fgs_desc">Mantiene la nieve funcionando de forma fluida aunque cambies de app o vuelvas a la pantalla de inicio.</string>
+    <string name="welcome_perm_sensor_title">Sensor de movimiento</string>
+    <string name="welcome_perm_sensor_desc">No requiere permiso especial. Sirve para desviar el viento al inclinar el teléfono y limpiar la nieve al sacudirlo. Es opcional.</string>
+    <string name="welcome_perm_status_granted">Concedido</string>
+    <string name="welcome_perm_status_optional">Opcional</string>
+    <string name="welcome_perm_status_needed">Pendiente</string>
+    <string name="welcome_perm_status_automatic">Automático</string>
+    <string name="welcome_privacy_note">Sin internet, sin anuncios y sin recopilación de datos personales.</string>
+
+    <string name="welcome_p3_badge">Guía rápida</string>
+    <string name="welcome_p3_title">Detalles y trucos útiles</string>
+    <string name="welcome_p3_body">Aprovecha al máximo la nevada con estos ajustes pensados para el uso diario.</string>
+    <string name="welcome_tip1_title">Acumulación y margen inferior</string>
+    <string name="welcome_tip1_desc">Los copos forman montículos suaves abajo. Si usas gestos o botones, sube el margen inferior para mantenerlos despejados.</string>
+    <string name="welcome_tip2_title">Ráfagas y limpieza rápida</string>
+    <string name="welcome_tip2_desc">Toca la vista previa para soltar una ráfaga extra de nieve o pulsa Limpiar (o agita el móvil) para barrer el banco.</string>
+    <string name="welcome_tip3_title">Opacidad para leer cómodo</string>
+    <string name="welcome_tip3_desc">Baja la opacidad general si sueles leer textos largos o usar fondos claros, o elige el tono Hielo, Aurora o Cálido.</string>
+    <string name="welcome_tip4_title">Reabrir esta guía</string>
+    <string name="welcome_tip4_desc">Siempre podrás volver a consultar esta pantalla desde el botón de información en la esquina superior.</string>
+    <string name="welcome_grant_overlay_cta">Conceder superposición ahora</string>
 </resources>

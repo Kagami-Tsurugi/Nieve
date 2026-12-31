@@ -1,7 +1,11 @@
 package com.example.ui
 
+import android.Manifest
 import android.app.Application
+import android.content.pm.PackageManager
+import android.os.Build
 import android.provider.Settings
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.data.OverlayRuntimeState
@@ -15,8 +19,15 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+
+sealed interface WelcomeUiState {
+    data object Loading : WelcomeUiState
+    data class Visible(val isManualReopen: Boolean) : WelcomeUiState
+    data object Hidden : WelcomeUiState
+}
 
 class SnowViewModel(application: Application) : AndroidViewModel(application) {
 
@@ -33,16 +44,56 @@ class SnowViewModel(application: Application) : AndroidViewModel(application) {
     private val _hasOverlayPermission = MutableStateFlow(checkOverlayPermission())
     val hasOverlayPermission: StateFlow<Boolean> = _hasOverlayPermission.asStateFlow()
 
-    fun refreshOverlayPermission() {
-        val granted = checkOverlayPermission()
-        _hasOverlayPermission.value = granted
-        if (!granted && runtimeState.value.isServiceRunning) {
+    private val _hasNotificationPermission = MutableStateFlow(checkNotificationPermission())
+    val hasNotificationPermission: StateFlow<Boolean> = _hasNotificationPermission.asStateFlow()
+
+    private val _welcomeState = MutableStateFlow<WelcomeUiState>(WelcomeUiState.Loading)
+    val welcomeState: StateFlow<WelcomeUiState> = _welcomeState.asStateFlow()
+
+    init {
+        viewModelScope.launch {
+            val completed = repository.onboardingCompletedFlow.first()
+            _welcomeState.value = if (completed) {
+                WelcomeUiState.Hidden
+            } else {
+                WelcomeUiState.Visible(isManualReopen = false)
+            }
+        }
+    }
+
+    fun refreshPermissions() {
+        val overlayGranted = checkOverlayPermission()
+        _hasOverlayPermission.value = overlayGranted
+        _hasNotificationPermission.value = checkNotificationPermission()
+        if (!overlayGranted && runtimeState.value.isServiceRunning) {
             SnowOverlayService.stop(getApplication())
+        }
+    }
+
+    fun reopenWelcome() {
+        _welcomeState.value = WelcomeUiState.Visible(isManualReopen = true)
+    }
+
+    fun completeWelcome() {
+        _welcomeState.value = WelcomeUiState.Hidden
+        viewModelScope.launch {
+            repository.setOnboardingCompleted(true)
         }
     }
 
     private fun checkOverlayPermission(): Boolean {
         return Settings.canDrawOverlays(getApplication())
+    }
+
+    private fun checkNotificationPermission(): Boolean {
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            ContextCompat.checkSelfPermission(
+                getApplication(),
+                Manifest.permission.POST_NOTIFICATIONS
+            ) == PackageManager.PERMISSION_GRANTED
+        } else {
+            true
+        }
     }
 
     fun startOverlay() {
