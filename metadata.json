@@ -1,0 +1,6 @@
+{
+  "name": "Nieve",
+  "description": "Superposición de nieve cayendo en tu pantalla que se acumula suavemente en la parte inferior.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

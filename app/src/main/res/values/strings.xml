@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nieve</string>
+    <string name="app_subtitle">Superposición invernal para tu pantalla</string>
+
+    <!-- Status -->
+    <string name="status_active">Activa</string>
+    <string name="status_idle">En espera</string>
+    <string name="status_permission_needed">Permiso pendiente</string>
+
+    <!-- Preview -->
+    <string name="preview_cd">Vista previa en vivo de la nieve cayendo y acumulándose en la parte inferior</string>
+    <string name="preview_depth_label">Acumulación: %1$d%%</string>
+    <string name="preview_hint_live">Superposición activa sobre tus apps</string>
+    <string name="preview_hint_tap">Toca para probar una ráfaga de nieve</string>
+    <string name="action_gust">Ráfaga</string>
+    <string name="action_gust_cd">Soltar ráfaga de nieve en la vista previa</string>
+    <string name="action_clear_snow">Limpiar</string>
+    <string name="action_clear_snow_cd">Limpiar la nieve acumulada</string>
+
+    <!-- Primary Controls -->
+    <string name="btn_start_overlay">Activar nieve en pantalla</string>
+    <string name="btn_stop_overlay">Detener nieve</string>
+    <string name="btn_grant_permission">Conceder permiso</string>
+    <string name="permission_banner_title">Permiso de superposición</string>
+    <string name="permission_banner_body">Para mostrar la nieve sobre otras apps, permite que Nieve se dibuje encima de la pantalla. Todos los toques pasan directamente a tus aplicaciones.</string>
+    <string name="permission_granted_badge">Permiso activo</string>
+    <string name="notification_permission_note">Las notificaciones te permiten detener o limpiar la nieve en cualquier momento.</string>
+
+    <!-- Presets -->
+    <string name="section_presets">Estilo de nevada</string>
+    <string name="preset_suave">Suave</string>
+    <string name="preset_invierno">Invierno</string>
+    <string name="preset_ventisca">Ventisca</string>
+    <string name="preset_cristal">Cristal</string>
+
+    <!-- Tints -->
+    <string name="section_tint">Color de la nieve</string>
+    <string name="tint_blanco">Blanco</string>
+    <string name="tint_hielo">Hielo</string>
+    <string name="tint_aurora">Aurora</string>
+    <string name="tint_calido">Cálido</string>
+
+    <!-- Sliders -->
+    <string name="section_snowfall">Caída</string>
+    <string name="label_intensity">Intensidad</string>
+    <string name="label_speed">Velocidad</string>
+    <string name="label_size">Tamaño de copo</string>
+    <string name="label_wind">Viento lateral</string>
+    <string name="wind_left">Izquierda %1$d%%</string>
+    <string name="wind_center">En calma</string>
+    <string name="wind_right">Derecha %1$d%%</string>
+
+    <string name="section_accumulation">Acumulación inferior</string>
+    <string name="label_max_pile">Altura máxima</string>
+    <string name="label_bottom_margin">Margen inferior</string>
+    <string name="label_opacity">Opacidad general</string>
+    <string name="unit_dp">%1$d dp</string>
+    <string name="unit_percent">%1$d%%</string>
+    <string name="unit_multiplier">%1$.1fx</string>
+
+    <!-- Switches -->
+    <string name="section_effects">Efectos y sensores</string>
+    <string name="toggle_crystals_title">Copos cristalinos</string>
+    <string name="toggle_crystals_desc">Combina estrellas de seis puntas con copos suaves</string>
+    <string name="toggle_auto_melt_title">Compactación suave</string>
+    <string name="toggle_auto_melt_desc">La nieve se asienta poco a poco cuando alcanza el tope</string>
+    <string name="toggle_tilt_title">Viento con inclinación</string>
+    <string name="toggle_tilt_desc">Inclina el teléfono para desviar la nevada</string>
+    <string name="toggle_shake_title">Agitar para limpiar</string>
+    <string name="toggle_shake_desc">Sacude suavemente el teléfono para barrer el banco de nieve</string>
+
+    <!-- Footer info -->
+    <string name="info_passthrough_title">Toques 100% libres</string>
+    <string name="info_passthrough_body">La capa de nieve es completamente transparente a los toques y se pausa automáticamente cuando apagas la pantalla para cuidar tu batería.</string>
+
+    <!-- Notification -->
+    <string name="notif_channel_name">Superposición de nieve</string>
+    <string name="notif_channel_desc">Controles rápidos mientras la nieve está activa sobre la pantalla</string>
+    <string name="notif_title">Nieve está activa</string>
+    <string name="notif_text">Copos cayendo y acumulándose en la parte inferior</string>
+    <string name="notif_action_clear">Limpiar</string>
+    <string name="notif_action_stop">Detener</string>
+</resources>
